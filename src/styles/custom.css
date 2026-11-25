@@ -87,3 +87,13 @@ figcaption {
 	--sl-color-asides-border: var(--sl-color-green);
 	background-color: var(--sl-color-green-low);
 }
+
+/* Underline content links only on hover/focus. */
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-button, .sl-anchor-link)) {
+	text-decoration: none;
+}
+
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-button, .sl-anchor-link)):hover,
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-button, .sl-anchor-link)):focus-visible {
+	text-decoration: underline;
+}

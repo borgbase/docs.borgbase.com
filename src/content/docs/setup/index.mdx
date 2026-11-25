@@ -12,7 +12,7 @@ BorgBase supports three backup tools: Borg, Restic and Vykar. Choosing the right
 
 - If you already use Borg and are happy with it, there's no need to switch.
 - If you need the lowest memory consumption (like on a small VPS), use Borg.
-- If you need a desktop GUI for macOS or Gnome, use Borg with Vorta.
+- If you need a desktop GUI for macOS or GNOME, use Borg with Vorta.
 - If you already have Restic scripts and workflows in place, Restic will continue to work well.
 - If you want the fastest backups with built-in scheduling and a friendly YAML configuration, use Vykar. It is a new tool, first released in 2026.
 - If you need to back up a Windows machine, use Vykar or Restic.
@@ -42,9 +42,9 @@ Borg is the most mature and memory-efficient tool. Restic is well-established wi
 
 <Steps>
 
-1. **Create a repository.** Log into your account, go to the [Repositories page](https://www.borgbase.com/repositories) and click _Add Repo_. Pick a name, region and the format for your tool. Borg repositories also need an [SSH key](/setup/borg/ssh-keys) assigned. All options are described under [Repository Settings](/repositories/settings).
+1. **Create a repository.** Log in to your account, go to the **[Repositories](https://www.borgbase.com/repositories)** page, and click **New Repository**. Pick a name, region, and the format for your tool. Borg repositories also need an [SSH key](/setup/borg/ssh-keys) assigned. All options are described under [Repository Settings](/repositories/settings).
 
-2. **Set up your backup tool.** The [Setup page](https://www.borgbase.com/setup) in the control panel shows copy & paste commands for the repository you just created. For more details, follow the guide for your tool:
+2. **Set up your backup tool.** The **[Setup Wizard](https://www.borgbase.com/setup)** in the BorgBase control panel shows copy-and-paste commands for the repository you just created. For more details, follow the guide for your tool:
 
    <CardGrid>
    	<LinkCard title="Borg" href="/setup/borg" description="Command line with Borgmatic, desktop clients, Synology, Ansible and more." />

@@ -12,7 +12,7 @@ If you need to restore your data to a new machine, you will need the following:
 
 You do **not** need a backup of the SSH key used. It's only used for authentication and you can simply add a new one in our web interface.
 
-So after preparing the passphrase or keyfile, generate a new SSH key on the replacement machine, add it to the repo and you are ready to restore your data. Here an overview of how restoring works with different clients:
+So after preparing the passphrase or keyfile, generate a new SSH key on the replacement machine, add it to the repository, and you are ready to restore your data. Here is an overview of how restoring works with different clients:
 
 | Situation | Method |
 | -- | -- |

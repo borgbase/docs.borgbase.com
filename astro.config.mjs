@@ -11,7 +11,7 @@ export default defineConfig({
 		starlight({
 			title: 'BorgBase Docs',
 			description:
-				'All the resources you need to develop a comprehensive backup strategy with BorgBase and apply it in your environment.',
+				'Guides and reference documentation for BorgBase: set up Borg, Restic, or Vykar backups, configure repositories, restore files, and troubleshoot common issues.',
 			logo: { src: './src/assets/logo.svg' },
 			favicon: '/favicon.png',
 			customCss: ['./src/styles/custom.css'],
@@ -82,11 +82,11 @@ export default defineConfig({
 				},
 				{
 					label: 'Repositories',
-					items: ['repositories/settings', 'repositories/append-only', 'repositories/import', 'repositories/storage'],
+					items: ['repositories/settings', 'repositories/append-only', 'repositories/import'],
 				},
 				{
 					label: 'Troubleshooting',
-					items: ['troubleshooting', 'troubleshooting/connection', 'troubleshooting/performance', 'troubleshooting/repair'],
+					items: ['troubleshooting/connection', 'troubleshooting/performance', 'troubleshooting/repair'],
 				},
 				{
 					label: 'Planning',

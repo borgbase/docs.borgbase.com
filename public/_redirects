@@ -29,4 +29,5 @@
 /faq/append-only /repositories/append-only
 /faq/account /account
 /setup/import /repositories/import
+/repositories/storage /repositories/settings#format-and-region
 /setup/borg/true-nas https://runby.coffee/backing-up-truenas-with-borg/

@@ -7,55 +7,57 @@ sidebar:
 
 _Reviewed in November 2026_
 
-If you have an existing Borg repository, you can import it into *BorgBase* using SFTP. Naturally you can use the same technique to *export* an existing repository.
+If you have an existing Borg repository, you can import it into BorgBase using SFTP. Naturally, you can use the same technique to *export* an existing repository.
 
 :::note
-For Restic repositories, you can use the `restic copy` feature to copy all snapshots to a different repository. More [here](https://restic.readthedocs.io/en/latest/045_working_with_repos.html#copying-snapshots-between-repositories)
+For Restic repositories, you can use the `restic copy` feature to copy all snapshots to a different repository. See the [Restic documentation](https://restic.readthedocs.io/en/latest/045_working_with_repos.html#copying-snapshots-between-repositories) for details.
 :::
 
 If you can't transfer the repository yourself, we also offer a free [migration service](#migration-service).
 
 ## Import Existing Repository
 
-First, create a new and empty *BorgBase* repository in your account under **[Repositories](https://www.borgbase.com/repositories) > New Repo**. Choose the name, region and assign a SSH key for access. Then open the **Advanced Options** section and *Enable SFTP*. Finally, click **Add Repository** to actually create the repository.
+First, create a new, empty BorgBase repository in your account under **[Repositories](https://www.borgbase.com/repositories) > New Repository**. Choose the name and region, and assign an SSH key for access under the **Access** tab. Then open the **Advanced** tab and toggle **Enable SFTP access**. Finally, click **Add Repository** to create the repository.
 
-Next click the *Copy repo URL* button on the left of the table row. This will add the address of your new repo to the clipboard.
+Next, click the **Copy** icon next to the repository name to copy the repository URL to your clipboard.
 
-Then on your local system, navigate into the existing repository to be uploaded. The folder should have files called `config` and `data`. After ensuring you are in the correct folder, connect to your new *BorgBase* repository with `sftp`:
+Then on your local system, navigate into the existing repository to be uploaded. The folder should contain files called `config` and `data`. After ensuring you are in the correct folder, connect to your new BorgBase repository with `sftp`:
 
-```
-$ sftp xxxxxxx@xxxxxxx.repo.borgbase.com:repo
+```bash
+sftp xxxxxxx@xxxxxxx.repo.borgbase.com:repo
 ```
 
 If the connection succeeds, you will see a new prompt starting with `sftp>`. Now you can upload all existing data with `put -Rp .`:
 
-```
+```text
 sftp> put -Rp .
 ```
 
-After the copy operation is finished, you can change your repo's access mode back to *Borg* and use `borg info` to verify the new repo.
+After the copy operation is finished, edit the repository, disable **Enable SFTP access** under the **Advanced** tab, click **Apply Changes**, and use `borg info` to verify the new repository.
 
 ## Export Existing Repository
 
-Exporting works similar to importing, but assumes that you already have the repository set up in BorgBase. To export it, open the [Repositories](https://www.borgbase.com/repositories) page in the web interface and choose the **Edit** icon in the right column. This will open the repository settings.
+Exporting works similarly to importing, but assumes that you already have the repository set up in BorgBase. To export it, open the **[Repositories](https://www.borgbase.com/repositories)** page in the BorgBase control panel and click the **Edit repository** icon in the right column.
 
-Then open the **Advanced Options** section and *Enable SFTP*. When done, click **Save Changes** and copy the repo URL to the clipboard (icon on the left side)
+Open the **Advanced** tab and toggle **Enable SFTP access**. When done, click **Apply Changes** and copy the repository URL to the clipboard using the copy icon next to the repository name.
 
-Next connect to your existing repo using `sftp`:
-```
-$ sftp xxxxxxx@xxxxxxx.repo.borgbase.com:repo
+Next, connect to your existing repository using `sftp`:
+
+```bash
+sftp xxxxxxx@xxxxxxx.repo.borgbase.com:repo
 ```
 
-And download the repo folder:
-```
+Download the repository folder:
+
+```text
 sftp> get -Rp .
 ```
 
 ## Using Rclone
 
-[`rclone`](https://rclone.org/sftp/) is a bit more complex but offers good sync features. This makes it better suited for larger repos. Example config (find config path via `rclone config file`):
+[`rclone`](https://rclone.org/sftp/) is a bit more complex but offers good sync features, making it better suited for larger repositories. Example configuration (find the config path via `rclone config file`):
 
-```
+```ini
 [borgbase]
 type = sftp
 host = xxx999.repo.borgbase.com
@@ -68,20 +70,20 @@ sha1sum_command = none
 
 To upload a repository to BorgBase:
 
-```
-$ rclone sync -v local-repo borgbase:repo
+```bash
+rclone sync -v local-repo borgbase:repo
 ```
 
 To download a repository from BorgBase:
 
-```
-$ rclone sync -v borgbase:repo local-repo
+```bash
+rclone sync -v borgbase:repo local-repo
 ```
 
 ## Migration Service
 
-We offer free migration services for both, incoming and outgoing transfers. Currently this is done manually. To start a transfer follow these steps:
+We offer free migration services for both incoming and outgoing transfers. Currently this is done manually. To start a transfer, follow these steps:
 
-1. For incoming transfers, create an empty repo in your BorgBase account.
-2. Make sure your old repo data is accessible from the internet somehow, e.g. via SSH, FTP or HTTP. For SSH we will provide you with a one-time public key to use.
-3. Contact our support and provide the BorgBase repo ID and the login details of the transfer source or target.
+1. For incoming transfers, create an empty repository in your BorgBase account.
+2. Make sure your old repository data is accessible from the internet, e.g. via SSH, FTP, or HTTP. For SSH we will provide you with a one-time public key to use.
+3. Contact our support at [hello@borgbase.com](mailto:hello@borgbase.com) and provide the BorgBase repository ID and the login details of the transfer source or target.

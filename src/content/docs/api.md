@@ -3,27 +3,28 @@ title: "API"
 description: "Introduction to the BorgBase GraphQL API for automating repositories and SSH keys."
 ---
 
-The [GraphQL API](https://api.borgbase.com/graphql) used by the web interface is also available to automate tasks. You can look up repository statistics, assign new SSH keys or create new backup repositories.
+The [GraphQL API](https://api.borgbase.com/graphql) used by the web interface is also available to automate tasks. You can look up repository statistics, assign new SSH keys, or create new backup repositories.
 
 ## Creating an Access Token
 
-Before using the API, create a new API token in your BorgBase Control Panel under [*Account > API*](https://www.borgbase.com/account?tab=2). Here you can choose between different permission levels and specify an expiration date for short-lived keys.
+Before using the API, create a new API token in your BorgBase control panel under **[Account > API](https://www.borgbase.com/account?tab=api)**. Here you can choose between different permission levels and specify an expiration date for short-lived keys.
 
-### Available Permission Levels:
-- **Read Only**: Can only do GraphQL queries and no mutations. Thus it can not change any data.
+### Available Permission Levels
+
+- **Read Only**: Can only do GraphQL queries and no mutations. Thus it cannot change any data.
 - **Create Only**: Limited permissions to *create* repositories and SSH keys. Can only use the following GraphQL operations: `repoAdd`, `sshAdd`, `repoList`, `sshList`.
-- **Full Access**: This key has all permissions and can do the same as a fully-authenticated user. Use with care!
+- **Full Access**: This key has all permissions and can do the same as a fully authenticated user. Use with care!
 
 ## Authentication
 
-Once you have your key, you can make requests against the [API](https://api.borgbase.com/graphql). The token should be passed as HTTP header:
+Once you have your key, you can make requests against the [API](https://api.borgbase.com/graphql). The token should be passed as an HTTP header:
 
-```
+```http
 Authorization: Bearer <YOUR TOKEN>
 Content-Type: application/json
 ```
 
-## Looking up GraphQL Operations
+## Looking Up GraphQL Operations
 
 The full documentation with all available operations and variables can be accessed via the GraphiQL interface at [https://api.borgbase.com/graphql](https://api.borgbase.com/graphql).
 
@@ -32,26 +33,24 @@ Interfacing with GraphQL is relatively easy and can be done with any tool or lib
 Some GraphQL sample queries:
 
 - List the `id` and `name` of all SSH keys in the account: `{ sshList {id, name}}`
-- Get `name` disk usage for all repos: `{ repoList {id, name, currentUsage} }`
-- Delete SSH key: `mutation { sshDelete(id: 1786) {ok}}`
+- Get `name` and disk usage for all repositories: `{ repoList {id, name, currentUsage} }`
+- Delete an SSH key: `mutation { sshDelete(id: 1786) {ok}}`
 
 For an introduction to GraphQL, see [How to GraphQL](https://www.howtographql.com).
-
 
 ## Integrations
 
 The following libraries and tools interface with our API. Some are maintained externally:
 
-- [Ansible plugin](https://github.com/adhawkins/ansible-borgbase) by Andy Hawkins. Allows adding SSH keys and repos from an Ansible playbook.
+- [Ansible plugin](https://github.com/adhawkins/ansible-borgbase) by Andy Hawkins. Allows adding SSH keys and repositories from an Ansible playbook.
 - [GLPI plugin](https://plugins.glpi-project.org/#/plugin/borgbase) developed by [TICgal](https://tic.gal/en/) to send backups to BorgBase.
-
 
 ## Examples
 
 Using cURL:
 
-```
-$ curl \
+```bash
+curl \
     -X POST \
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer <YOUR TOKEN>" \
@@ -59,26 +58,29 @@ $ curl \
     https://api.borgbase.com/graphql
 ```
 
-Using Python requests:
+Using Python `requests`:
 
 ```python
 import requests
+
 TOKEN = '<YOUR TOKEN>'
 
 headers = {"Authorization": "Bearer " + TOKEN}
-query = "{ sshList {id, name}}" 
+query = "{ sshList {id, name}}"
 
-response = requests.post('https://api.borgbase.com/graphql',
-                         json={'query': query}, 
-                         headers=headers)
+response = requests.post(
+    'https://api.borgbase.com/graphql',
+    json={'query': query},
+    headers=headers,
+)
 
 print(response.json())
 ```
 
-A more complex example that adds a new SSH key and backup repository.
-
+A more complex example that adds a new SSH key and backup repository:
 
 ```python
+import os
 from borgbase_api_client.client import GraphQLClient
 from borgbase_api_client.mutations import *
 
