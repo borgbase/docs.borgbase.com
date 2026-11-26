@@ -84,6 +84,7 @@ export default defineConfig({
 					label: 'Repositories',
 					items: ['repositories/settings', 'repositories/append-only', 'repositories/import'],
 				},
+				'api',
 				{
 					label: 'Troubleshooting',
 					items: ['troubleshooting/connection', 'troubleshooting/performance', 'troubleshooting/repair'],
@@ -100,7 +101,6 @@ export default defineConfig({
 					label: 'Account',
 					items: ['pricing', 'account'],
 				},
-				'api',
 			],
 		}),
 	],
