@@ -82,8 +82,8 @@ rclone sync -v borgbase:repo local-repo
 
 ## Migration Service
 
-We offer free migration services for both incoming and outgoing transfers. Currently this is done manually. To start a transfer, follow these steps:
+We offer free migration services for incoming transfers. Currently this is done manually. To start a transfer, follow these steps:
 
-1. For incoming transfers, create an empty repository in your BorgBase account.
+1. Create an empty repository in your BorgBase account.
 2. Make sure your old repository data is accessible from the internet, e.g. via SSH, FTP, or HTTP. For SSH we will provide you with a one-time public key to use.
 3. Contact our support at [hello@borgbase.com](mailto:hello@borgbase.com) and provide the BorgBase repository ID and the login details of the transfer source or target.
