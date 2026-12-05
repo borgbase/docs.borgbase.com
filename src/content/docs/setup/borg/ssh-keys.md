@@ -17,15 +17,21 @@ To use SSH, you need a keypair, which consists of a public and a private key. Th
 
 BorgBase supports the following SSH key types for secure authentication:
 
-| Key Type    | Identifier            | Notes                |
-| ----------- | --------------------- | -------------------- |
-| RSA         | `ssh-rsa`             | Longer than 1024 bit |
-| ECDSA P-256 | `ecdsa-sha2-nistp256` | NIST P-256 curve     |
-| ECDSA P-384 | `ecdsa-sha2-nistp384` | NIST P-384 curve     |
-| ECDSA P-521 | `ecdsa-sha2-nistp521` | NIST P-521 curve     |
-| Ed25519     | `ssh-ed25519`         | **Recommended**      |
+| Key Type    | Identifier            | Notes                                            |
+| ----------- | --------------------- | ------------------------------------------------ |
+| ECDSA P-384 | `ecdsa-sha2-nistp384` | **Recommended**                                  |
+| ECDSA P-521 | `ecdsa-sha2-nistp521` | Supported                                        |
+| RSA         | `ssh-rsa`             | At least 2048 bit, 3072 bit or more for new keys |
+| Ed25519     | `ssh-ed25519`         | Supported, not recommended for new keys          |
+| ECDSA P-256 | `ecdsa-sha2-nistp256` | Supported, not recommended for new keys          |
 
-We recommend using Ed25519 keys as they provide the best security and performance characteristics.
+We recommend ECDSA P-384 keys for new setups. In December 2026, the NSA advised moving away from elliptic curves other than P-384 and P-521, which includes Ed25519 and P-256.[^1] No practical attack has been published, but upstream OpenSSH switched its default key type to P-384 in response.[^2]
+
+:::note
+Existing Ed25519 and P-256 keys keep working. There is no need to replace them right away, but use P-384 for new keys and replace older keys when convenient.
+:::
+
+Post-quantum SSH keys (`ssh-mldsa44-ed25519`, available in OpenSSH 10.6 and newer) are not supported yet.
 
 ## How to Create SSH Keys
 
@@ -34,14 +40,13 @@ We recommend using Ed25519 keys as they provide the best security and performanc
 OpenSSH is the default SSH server and client used on most Linux distributions and on macOS. It comes with utilities to generate keys. It's already pre-installed on macOS, and on Ubuntu or Debian it is installed most of the time. Run the following command to make sure it works:
 
 ```bash
-ssh-keygen
+ssh -V
 ```
 
-If OpenSSH is already installed, you will see output like this. Cancel the command with **Ctrl-C** and proceed to step 2.
+If OpenSSH is already installed, it prints its version, for example:
 
-```text title="ssh-keygen sample output"
-Generating public/private rsa key pair.
-Enter file in which to save the key (/Users/manu/.ssh/id_rsa):
+```text title="ssh -V sample output"
+OpenSSH_9.9p1, OpenSSL 3.5.1 1 Jul 2025
 ```
 
 If the above command gives an error, you can install OpenSSH using this command on Ubuntu or Debian (on other distributions this may differ):
@@ -52,26 +57,26 @@ sudo apt-get install openssh-client
 
 ### Step 2 – Create Keypair
 
-As computers get faster, encryption needs to adjust. That's why the recommended key algorithm and key length have changed over the years. The recommended key generation setting[^1] [^2] [^3] is:
+As computers get faster and cryptanalysis improves, encryption needs to adjust. That's why the recommended key algorithm and key length have changed over the years. The recommended key generation setting is:
 
 ```bash
-ssh-keygen -t ed25519
+ssh-keygen -t ecdsa -b 384
 ```
 
-This generates an Ed25519 key, which is shorter and faster than a comparable RSA key. If you prefer to use the older RSA format or have an older OpenSSH version, you can also use:
+This generates an ECDSA key on the NIST P-384 curve. Be sure to include `-b 384`: without it, most OpenSSH versions create a P-256 key. If you prefer to use RSA, you can also use:
 
 ```bash
-ssh-keygen -t rsa -b 4096 -o -a 100
+ssh-keygen -t rsa -b 4096
 ```
 
-After choosing an appropriate key format and length, the command asks a series of questions regarding where to save the key and whether to set a passphrase. Using the default location in `~/.ssh/id_ed25519` or `~/.ssh/id_rsa` is generally OK and OpenSSH will easily find keys later. Optionally you can also use a passphrase and store it in macOS Keychain.
+After choosing an appropriate key format and length, the command asks where to save the key and whether to set a passphrase. Using the default location in `~/.ssh/id_ecdsa` or `~/.ssh/id_rsa` is generally OK and OpenSSH will easily find keys later. For automated backups, leave the passphrase empty (see [below](#keys-passwords-and-passphrases)).
 
 ### Step 3 – Use the Public Key for Backups
 
 When done, you will find your newly generated key in `~/.ssh`. To view your public key:
 
 ```bash
-cat ~/.ssh/id_ed25519.pub
+cat ~/.ssh/id_ecdsa.pub
 ```
 
 Or if you chose an RSA key:
@@ -83,7 +88,7 @@ cat ~/.ssh/id_rsa.pub
 This prints your **public** key. (Please don't upload your private key.)
 
 ```text
-ssh-ed25519 AAAAC3NzaC1lZDI...LqRJw+dl/E+2BJ manu@nyx
+ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQ...LqRJw+dl/E+2BJ user@server
 ```
 
 You can now copy it to the clipboard and add it in the BorgBase control panel under **[SSH Keys](https://www.borgbase.com/ssh)**.
@@ -113,8 +118,5 @@ To summarize the terms again:
 
 If connections fail, see [Connection and SSH Issues](/troubleshooting/connection).
 
-### References
-
-[^1]: [Secure Secure Shell](https://stribika.github.io/2015/01/04/secure-secure-shell.html)
-[^2]: [What are ssh-keygen best practices?](https://security.stackexchange.com/questions/143442/what-are-ssh-keygen-best-practices)
-[^3]: [Mozilla Infosec Guidelines](https://infosec.mozilla.org/guidelines/openssh#key-generation)
+[^1]: [What to Make of the NSA Advisory](https://words.filippo.io/nsa-advisory/) (Filippo Valsorda, December 2026)
+[^2]: [OpenSSH: switch default key type generated to ECDSA NISTP384](https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8)

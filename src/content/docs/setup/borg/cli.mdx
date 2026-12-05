@@ -98,10 +98,10 @@ This should print something like `borg 1.4.5`.
 
 In this step we will securely connect your machine to the remote repository using an SSH key. If you manage your own server or have already set SSH up, you can skip this step.
 
-Let's start by generating a public-private key pair based on the (currently) most secure Ed25519 standard:
+Let's start by generating a public-private key pair using ECDSA on the NIST P-384 curve, which we currently recommend:
 
 ```bash
-ssh-keygen -t ed25519
+ssh-keygen -t ecdsa -b 384
 ```
 
 This will ask you for a location to save the key and a password. If you want to use automatic backups, you should enter an empty passphrase or add the passphrase to the macOS Keychain.
@@ -109,7 +109,7 @@ This will ask you for a location to save the key and a password. If you want to 
 The private key should remain a secret on your local machine. The public key is passed to your remote/cloud backup repository. You can display the public key using this command:
 
 ```bash
-cat ~/.ssh/id_ed25519.pub
+cat ~/.ssh/id_ecdsa.pub
 ```
 
 Now just copy it and provide it to your repository provider. When using BorgBase, add public keys under **[SSH Keys](https://www.borgbase.com/ssh)**. For supported key types and more background, see [SSH Keys for BorgBase](/setup/borg/ssh-keys).

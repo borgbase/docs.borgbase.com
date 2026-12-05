@@ -62,7 +62,7 @@ sftp> get -Rp .
 type = sftp
 host = xxx999.repo.borgbase.com
 user = xxx999
-key_file = ~/.ssh/id_ed25519
+key_file = ~/.ssh/id_ecdsa
 shell_type = unix
 md5sum_command = none
 sha1sum_command = none

@@ -40,7 +40,7 @@ Now, add a new hidden share to have easy access to Borg config files:
 Next, create a new private key for the Synology NAS and place it in the folder. You can either create the key on the device itself by logging in via SSH (advanced option) or create it locally and copy it over:
 
 ```bash
-ssh-keygen -f ./id_synology
+ssh-keygen -t ecdsa -b 384 -f ./id_synology
 ```
 
 You will end up with two files: the private key (`id_synology`) and the public key (`id_synology.pub`). Copy the private key to the new `BorgBackup` shared folder on the DSM and add the public key under **[SSH Keys](https://www.borgbase.com/ssh)** in your BorgBase account.

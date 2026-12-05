@@ -14,7 +14,7 @@ If you get `Permission denied (public key)`, `Connection closed by remote host. 
 1. Have you already assigned an SSH key to the repository on [BorgBase](https://www.borgbase.com), and is this the same key you are using locally? BorgBase shows the key's SHA256 fingerprint under **[SSH Keys](https://www.borgbase.com/ssh)**. You can compare this to your local fingerprint like this:
 
     ```bash
-    ssh-keygen -lf ~/.ssh/id_ed25519
+    ssh-keygen -lf ~/.ssh/id_ecdsa
     ```
 
 2. Is SSH using the key you assigned? By default only `~/.ssh/id_[rsa | ed25519 | ecdsa]` are used. If you run Borg from a different user account, the SSH keys will differ too. When using a custom key name, you can add `IdentityFile ~/.ssh/id_custom` to `~/.ssh/config`. Or to only use this key with BorgBase:

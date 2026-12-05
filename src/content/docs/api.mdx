@@ -102,7 +102,7 @@ client = GraphQLClient(TOKEN)
 
 new_key_vars = {
     'name': 'Key for VM-004',
-    'keyData': 'ssh-ed25519 AAAAC3Nz......aLqRJw+dl/E+2BJ xxx@yyy'
+    'keyData': 'ecdsa-sha2-nistp384 AAAAE2Vj......aLqRJw+dl/E+2BJ xxx@yyy'
 }
 res = client.execute(SSH_ADD, new_key_vars)
 new_key_id = res['data']['sshAdd']['keyAdded']['id']
