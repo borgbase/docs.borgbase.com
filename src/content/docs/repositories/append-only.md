@@ -1,6 +1,6 @@
 ---
 title: "Append-Only Mode and Storage Use"
-description: "How append-only mode works on BorgBase, when disk space is freed and why reported sizes can differ."
+description: "How append-only mode works on BorgBase for Borg, Restic and Vykar, when disk space is freed and why reported sizes can differ."
 sidebar:
   label: "Append-Only and Storage Use"
 ---
@@ -8,7 +8,7 @@ sidebar:
 Append-only mode, also called "delayed deletion", protects existing backups from being changed or removed by the client. You enable it per SSH key when [assigning keys to a repository](/repositories/settings#access-and-ssh-keys). In this mode, Borg will never remove old segments and instead adds a new transaction for any change in a transaction log. The result is that no data is ever deleted and operations (like archive prunes or deletions) can be undone. This is useful if the client machine shouldn't get full access to its own backups, for example to prevent an attacker from deleting backups after taking over a client machine. For full details and instructions on how to roll back, see the official [Borg docs](https://borgbackup.readthedocs.io/en/stable/usage/notes.html#append-only-mode).
 
 :::note
-This page describes append-only mode as implemented in Borg 1.x.
+Most of this page describes append-only mode as implemented in Borg 1.x. For Restic and Vykar, see [below](#how-does-append-only-mode-work-for-restic-and-vykar).
 :::
 
 ## Why Can I Still Prune or Delete Archives With Active Append-Only Mode?
@@ -27,6 +27,21 @@ When using append-only mode, old transactions and segments are never cleaned fro
 
 - **Borg 1.2.x and higher**: Use the `borg compact` command to *explicitly* clean up old segments at a suitable time. You can trigger this command from the BorgBase control panel under **More > Compact repository** in the repository table, schedule server-side compaction under the **Compaction** tab, or run `borg compact` directly with a full-access key.
 - **Borg 1.1.x**: In this version, old segments are deleted *implicitly* when a write operation (e.g. `borg create`, `borg delete`) is done with a full-access key.
+
+## How Does Append-Only Mode Work for Restic and Vykar?
+
+Restic and Vykar repositories have a single set of credentials, so there are no separate append-only and full-access keys. Instead, append-only mode is a setting for the whole repository. Turn on **Enable append-only mode** in the **Access** tab when adding or editing the repository.
+
+While it is on, the server rejects any request that deletes or changes existing data. Unlike Borg, this isn't a delayed deletion. For Restic, `restic forget` and `restic prune` fail with an error.
+
+To remove old snapshots and free up space:
+
+1. Pause backups from machines you don't fully trust.
+2. Turn off append-only mode in the BorgBase control panel.
+3. Run the cleanup from a trusted machine, for example `restic forget --keep-daily 7 --prune`.
+4. Turn append-only mode back on.
+
+There is no server-side compaction for Restic repositories, so pruning is always done from the client.
 
 ## Why Is BorgBase Showing the Same Storage Use After Deleting or Pruning Archives?
 

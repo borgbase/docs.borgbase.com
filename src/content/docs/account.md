@@ -1,6 +1,6 @@
 ---
 title: "Account and Support"
-description: "Account security, maintenance windows, account removal and how to get support."
+description: "Account security, data processing agreements, maintenance windows, account removal and how to get support."
 sidebar:
   label: "Account and Support"
 ---
@@ -8,6 +8,15 @@ sidebar:
 ## How Do I Protect My Account With Two-Factor Authentication?
 
 BorgBase supports two-factor authentication (2FA) with one-time passwords (OTP) from an authenticator app. Once enabled under **[Account > Settings](https://www.borgbase.com/account?tab=settings)** (**Enable 2FA**), logging in to the control panel requires the current code in addition to your password. This protects repository settings and SSH key assignments, even if your password is leaked. It doesn't affect backups, which authenticate with SSH keys or repository credentials.
+
+## How Do I Get a Data Processing Agreement (DPA)?
+
+If you store personal data with us, you can generate a GDPR Art. 28 data processing agreement yourself under **[Account > Billing](https://www.borgbase.com/account?tab=billing)** (**Data Processing Agreement**). This works on all plans, including the free plan.
+
+1. Fill in your name or company and address under **Billing Details**. The DPA lists you as the data controller using these details.
+2. Click **Generate DPA**, adjust the suggested processing details to match what you store with us and download the PDF.
+
+No separate signature is needed. The data processing terms are part of our [terms of service](https://www.borgbase.com/tos), which you accepted when signing up. Our current sub-processors are listed on the [GDPR page](https://www.borgbase.com/gdpr).
 
 ## How Do I Fully Remove My Account?
 

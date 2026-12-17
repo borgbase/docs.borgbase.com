@@ -27,6 +27,7 @@ There are rare situations where Borg repositories can be damaged by interrupted 
 
 - `Object with key XXX not found in repository`
 - `Cache is newer than repository - do you have multiple, independently updated repos with same ID?`
+- `Data integrity error: Segment entry checksum mismatch`
 
 Borg is generally good at fixing these issues, and missing data will be added during the next backup run.
 
@@ -38,6 +39,10 @@ To fix errors related to missing data or files:
 2. If the first step reveals errors, make a local repository copy unless the data is non-critical.
 3. Next, run `borg check --repair $REPO_URL` to ask Borg to fix any errors.
 4. Finally, run `borg create ...` to do a full backup run and add potentially missing data.
+
+A repair rebuilds the index and makes the repository usable again, but it can't bring back damaged segments. Archives that reference them may be dropped or shortened, which is why a full backup run afterwards is important. On large repositories a repair can take a long time. If you still have the source data, creating a new repository and running a full backup into it is a clean alternative.
+
+If the errors started after a server incident, check our [status page](https://status.borgbase.com/status/default) first and wait until the incident is resolved before running a repair.
 
 ### Cache Issues
 
